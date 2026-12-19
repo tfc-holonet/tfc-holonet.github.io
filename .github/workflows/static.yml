@@ -1,0 +1,33 @@
+name: Publish TFC HoloNet
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch reviewed release
+        uses: actions/checkout@v4
+        with:
+          repository: a-lagutin-dev/TFC-Holonet
+          ref: 799a197d60fe1b3c4851b5ef1c17082c7ae67f76
+          persist-credentials: false
+          sparse-checkout: dist
+      - run: test -s dist/index.html && test -s dist/newsroom.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
