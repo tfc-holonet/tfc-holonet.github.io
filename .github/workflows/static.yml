@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: a-lagutin-dev/TFC-Holonet
-          ref: 799a197d60fe1b3c4851b5ef1c17082c7ae67f76
+          ref: 8eaea364048d244b0c6e185d120db522e1188698
           persist-credentials: false
           sparse-checkout: dist
       - run: test -s dist/index.html && test -s dist/newsroom.js
